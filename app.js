@@ -1,6 +1,6 @@
 const routes = {
   "/": "/home.html",
-  "/about": "about.html",
+  "/about": "/about.html",
   "/product": "/product.html",
   "/review": "/review.html",
   "/contact": "/contact.html"
