@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>허쉬위쉬</title>
+
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body {font-family:sans-serif; background:#fffafc;}
+
+/* HEADER */
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px;
+  background:#fff;
+  border-bottom:2px solid #ffe3ec;
+}
+
+.logo {
+  font-size:24px;
+  font-weight:bold;
+  color:#ff8fab;
+}
+
+nav a {
+  margin:0 10px;
+  text-decoration:none;
+  color:#333;
+  font-weight:bold;
+}
+
+.user {
+  color:#666;
+}
+
+/* HERO */
+.hero {
+  display:flex;
+  height:70vh;
+}
+
+/* LEFT */
+.hero-left {
+  flex:1;
+  position:relative;
+  background-size:cover;
+  background-position:center;
+  color:#fff;
+  padding:50px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+/* 오버레이 */
+.hero-left::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.2);
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+}
+
+.hero-content h1 {
+  font-size:42px;
+  margin-bottom:15px;
+}
+
+.hero-content p {
+  margin-bottom:20px;
+}
+
+.hero-content button {
+  padding:12px 20px;
+  background:#ff8fab;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+  border-radius:20px;
+  color:#fff;
+}
+
+/* 슬라이드 버튼 */
+.arrow {
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:#fff;
+  border-radius:50%;
+  width:40px;
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:3;
+}
+
+.left-arrow { left:10px; }
+.right-arrow { right:10px; }
+
+/* 상품 리스트 */
+.product-list {
+  display:flex;
+  overflow-x:auto;
+  gap:10px;
+  margin-top:30px;
+  position:relative;
+  z-index:2;
+}
+
+.product {
+  min-width:120px;
+  background:#fff0f5;
+  color:#000;
+  border-radius:15px;
+  padding:10px;
+  text-align:center;
+}
+
+.product img {
+  width:100%;
+  border-radius:10px;
+}
+
+/* RIGHT */
+.hero-right {
+  flex:1;
+  background:#fff0f5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+}
+
+.hero-right img {
+  width:250px;
+  margin-bottom:20px;
+}
+
+.hero-right p {
+  font-size:18px;
+  line-height:1.6;
+  text-align:center;
+}
+
+/* GRID */
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  padding:40px;
+}
+
+.card {
+  background:#fff;
+  border-radius:15px;
+  padding:20px;
+  border:2px solid #ffe3ec;
+}
+
+.card h3 {
+  margin-bottom:10px;
+}
+
+/* FOOTER */
+footer {
+  display:flex;
+  justify-content:space-between;
+  padding:20px;
+  background:#ff8fab;
+  color:#fff;
+}
+
+/* 반응형 */
+@media(max-width:768px){
+  .hero {flex-direction:column; height:auto;}
+  .grid {grid-template-columns:1fr;}
+}
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">허쉬위쉬</div>
+  <nav>
+    <a href="#">HOME</a>
+    <a href="#">PRODUCT</a>
+    <a href="#">CUSTOMERS</a>
+    <a href="#">FAQ</a>
+  </nav>
+  <div class="user">LOGIN / MEMBER</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+  <!-- LEFT -->
+  <div class="hero-left" id="hero">
+
+    <div class="arrow left-arrow" onclick="prev()">‹</div>
+    <div class="arrow right-arrow" onclick="next()">›</div>
+
+    <div class="hero-content">
+      <h1>캐릭터로 만드는 브랜드 경험</h1>
+      <p>허쉬위쉬는 캐릭터 개발 · 리뉴얼 · 이모티콘 제작 전문 회사입니다</p>
+      <button>포트폴리오 보기</button>
+    </div>
+
+    <div class="product-list" id="products"></div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="hero-right">
+    <div>
+      <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png">
+      <p>
+        캐릭터 제작, 개발, 브랜딩 디자인 전문 회사 허쉬위쉬<br>
+        카카오톡 이모티콘 상품개발까지 함께합니다
+      </p>
+    </div>
+  </div>
+
+</section>
+
+<!-- GRID -->
+<section class="grid">
+  <div class="card">
+    <h3>공지사항</h3>
+    <p>허쉬위쉬 최신 소식</p>
+  </div>
+  <div class="card">
+    <h3>문화소식</h3>
+    <p>트렌드 & 콘텐츠</p>
+  </div>
+  <div class="card">
+    <h3>보도자료</h3>
+    <p>언론 소개</p>
+  </div>
+  <div class="card">
+    <h3>채용공고</h3>
+    <p>함께할 인재 모집</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>허쉬위쉬</div>
+  <div>© HUSHWISH</div>
+</footer>
+
+<script>
+
+/* 캐릭터 느낌 슬라이드 */
+const slides = [
+  "https://images.unsplash.com/photo-1633356122544-f134324a6cee",
+  "https://images.unsplash.com/photo-1608889175123-8ee362201f81",
+  "https://images.unsplash.com/photo-1618331835717-801e976710b2"
+];
+
+let index = 0;
+
+function renderSlide(){
+  document.getElementById("hero").style.backgroundImage =
+    `url(${slides[index]})`;
+}
+
+function next(){
+  index = (index + 1) % slides.length;
+  renderSlide();
+}
+
+function prev(){
+  index = (index - 1 + slides.length) % slides.length;
+  renderSlide();
+}
+
+renderSlide();
+
+/* 캐릭터 상품 */
+const items = [
+  {name:"캐릭터 개발", img:"https://cdn-icons-png.flaticon.com/512/616/616408.png"},
+  {name:"이모티콘 제작", img:"https://cdn-icons-png.flaticon.com/512/742/742751.png"},
+  {name:"브랜딩 디자인", img:"https://cdn-icons-png.flaticon.com/512/3135/3135715.png"},
+  {name:"캐릭터 리뉴얼", img:"https://cdn-icons-png.flaticon.com/512/1998/1998610.png"}
+];
+
+items.forEach(item=>{
+  document.getElementById("products").innerHTML += `
+    <div class="product">
+      <img src="${item.img}">
+      <p>${item.name}</p>
+    </div>
+  `;
+});
+
+</script>
+
+</body>
+</html>
